@@ -25,7 +25,7 @@ h1{font-size:22px;margin:0 0 4px}
 .wrap{max-width:1640px;padding:12px 24px 40px;margin:0 auto}
 .ov{position:fixed;inset:0;background:rgba(20,20,30,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
 .ov[hidden]{display:none}
-.ov .card{width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto;position:relative;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.ov .card{width:min(460px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 24px);overflow:auto;position:relative;box-shadow:0 12px 40px rgba(0,0,0,.25)}
 .x{position:absolute;z-index:20;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:18px;background:#f0f0ee;font-size:18px;cursor:pointer}
 .tier{display:inline-flex;align-items:center;justify-content:center;width:24px;height:19px;border-radius:5px;font-weight:700;font-size:13px}
 .tS{background:#1f4fa8;color:#fff}.tA{background:#4f7fd6;color:#fff}.tB{background:#a9c2ee;color:#13305f}.tC{background:#dde7f8;color:#13305f}.tD{background:#eef0f3;color:#555}
@@ -103,6 +103,14 @@ main{min-width:0}
 .tw{overflow-x:auto;border-radius:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .card h2{font-size:18px;margin:0 0 2px}
+#card .xrow{position:sticky;top:-12px;height:0;z-index:20}#card .xrow .x{top:-4px;right:-4px;width:32px;height:32px;font-size:16px}
+#card .sch{padding-right:30px;margin:2px 0 6px}.snm b{font-size:20px}.snm small{font-size:11px;color:var(--sub);margin-left:4px}
+.sbig{display:flex;align-items:center;gap:8px;margin-top:4px}.sbig .tier{font-size:20px;padding:1px 9px;min-width:0}.sbig b{font-size:20px}.sbig small{font-size:11px;color:var(--sub)}
+.stx{font-size:13px;line-height:1.6;color:#333;margin:6px 0}.smap{margin:8px 0 6px}#card .lchips{max-height:none;overflow:visible;margin:4px 0 8px}.lch.tr{color:var(--sub)}
+.cmph{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 0}.cmph select{font:inherit;font-size:12px;height:30px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 6px;max-width:62%}
+.rlg2{display:flex;flex-direction:column;align-items:flex-end;font-size:11px;color:var(--sub);line-height:1.5;text-align:right}.rlg2 i{display:inline-block;width:18px;border-top:2px solid #2f6fd6;vertical-align:3px;margin-right:4px}.rlg2 i.d{border-top:2px dashed #444}
+#card .row .h{font-size:15px;font-weight:700;align-items:baseline}#card .row .h .w{font-size:11px;font-weight:400;color:var(--sub)}#card .row .h b{font-size:17px}#card .row .h small{font-size:11px;color:var(--sub);font-weight:400;margin-left:6px}
+#card .row .d{font-size:11px}#card .note.sn{font-size:10px;line-height:1.5}
 .meta{color:var(--sub);font-size:12px;margin-bottom:12px}
 .big{display:flex;align-items:baseline;gap:10px;margin:6px 0 14px}
 .big b{font-size:40px;line-height:1}
@@ -214,6 +222,10 @@ td.hm,th.hc{width:44px;min-width:44px;max-width:44px}.v0{display:none}
 
 #sz .msp,#age .msp{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));min-width:300px}
 .ttl #pcvBtn{margin-left:auto;font:inherit;font-size:11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#555;padding:3px 8px;cursor:pointer}
+@media(max-width:700px){ header{position:sticky;top:0;z-index:45;background:var(--bg,#f7f7f5);padding-top:6px;padding-bottom:4px}
+ #stw.tw,#ktw.tw,#kmx.tw{overflow:auto!important;-webkit-overflow-scrolling:touch}
+ #stw>table,#ktw>table,#kmx>table{overflow:visible!important}#stw thead th,#ktw thead th,#kmx thead th{top:0!important;z-index:6} }
+details[data-meth]{display:none!important}#leadBox{display:none!important}.infoc{width:min(720px,92vw)!important;max-height:80vh!important;max-height:80dvh!important;font-size:13px;line-height:1.7}.infoc .lead{font-size:13px}.infoc ul{padding-left:18px}
 .ttl{display:flex;align-items:center;gap:8px}.ttl h1{margin:0}#infoBtn{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid #9aa0a8;background:#fff;color:#555;font:italic 700 13px Georgia,serif;cursor:pointer;line-height:1}#infoBtn[aria-expanded=true]{background:#555;color:#fff;border-color:#555}
 #leadBox{background:#f3f5f8;border-radius:10px;padding:8px 12px;margin:6px 0}
 .sumbar .tgl{background:#eceff4!important;border-color:#d5d9e0!important;color:#555!important}
@@ -226,7 +238,7 @@ td.hm,th.hc{width:44px;min-width:44px;max-width:44px}.v0{display:none}
 @media(max-width:700px){.mc{font-size:10px;padding:0 3px}.mx{table-layout:auto}.mx td.mxc{min-width:110px}}
 .lngrid{display:grid;grid-template-columns:minmax(360px,32%) auto minmax(0,1fr);gap:10px;align-items:start}
 .lnlist{max-height:calc(100vh - 150px);overflow-y:auto;overflow-x:auto;position:sticky;top:8px}.lnst{max-height:calc(100vh - 150px);overflow:auto;position:sticky;top:8px}
-.lnmaphost{position:sticky;top:8px}#smap.inln .mwrap{width:100%;margin-left:0;height:calc(100vh - 210px);border-radius:12px!important;border:1px solid var(--line)!important}#smap.inln>p{display:none}
+.lnmaphost{position:sticky;top:8px}#smap.inln .mwrap{width:100%;margin-left:0;height:calc(100vh - 210px);border-radius:12px!important;border:1.5px solid #9aa3b0!important;box-shadow:0 1px 4px rgba(0,0,0,.08)}#smap.inln>p{display:none}
 .lnt td.lnn.ptr{position:relative}.lnt td.lnn.ptr::after{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);border:7px solid transparent;border-left:9px solid #f0b400}
 .lnempty{color:var(--sub);font-size:12px;padding:10px;border:1px dashed var(--line);border-radius:10px}
 .vcols{display:flex;gap:12px}.vcol{min-width:118px}.lnt .tbar{min-width:56px}.lnt td,.lnt th{padding-left:4px;padding-right:4px}.vh{font-size:12px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:4px;position:relative}.vh i{width:10px;height:10px;border-radius:2px;display:inline-block}
@@ -250,6 +262,7 @@ td.hm,th.hc{width:44px;min-width:44px;max-width:44px}.v0{display:none}
 .lchips{display:flex;flex-wrap:wrap;gap:2px 8px;margin:-4px 0 6px;max-height:3.2em;overflow:auto}.lch{font-size:10.5px;color:#444;white-space:nowrap}.lch i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;vertical-align:-1px}
 #netw{position:relative}#nsvg{width:100%;height:calc(100vh - 210px);background:#fff;border:1px solid var(--line);border-radius:12px;touch-action:none;cursor:grab}.nzb{position:absolute;right:8px;top:8px;z-index:2}#netw p{font-size:11px;color:var(--sub)}
 @media(max-width:700px){#nsvg{height:70vh}.vcol{width:140px;min-width:140px}}
+body.lnmode #secS>.sumbar .tgl,body.lnmode #secS .ctrl{display:none!important}
 .lnopt{display:contents}.lnopt>summary{display:none}
 @media(max-width:700px){
  body.lnmode header .lead,body.lnmode #ssum,body.lnmode #scount{display:none}
@@ -257,19 +270,19 @@ td.hm,th.hc{width:44px;min-width:44px;max-width:44px}.v0{display:none}
  .lnctl{gap:6px;margin:2px 0 4px;font-size:12px}.lnctl .seg button{padding:4px 8px;font-size:12px}
  .lnopt{display:block;width:auto;border:0!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important}
  #smap.inln .mbar>span[style]{display:none}#smap.inln .mbar{justify-content:flex-end;margin:0}#lnClr{padding:3px 8px;font-size:11px}
- .vsum{font-size:10.5px;margin:2px 0 4px}.ph .phw img{max-height:80px}.lnopt>summary{display:inline-block;font-size:12px;color:var(--sub);cursor:pointer;padding:3px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+ .vsum{font-size:10.5px;margin:2px 0 4px}.ph .phw img{max-height:80px}.lnopt>summary{display:inline-block;font-size:12px;color:#555;cursor:pointer;padding:3px 8px;border:1px solid #d5d9e0;border-radius:8px;background:#eceff4}
  .lnopt[open]{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.lnopt[open]>summary{flex-basis:auto}
  .lngrid,.lngrid.nosel{display:flex;flex-direction:column;gap:6px}
  #smap.inln{position:relative}#smap.inln .mbar{position:absolute;right:6px;top:6px;z-index:5;margin:0}#smap.inln .mzb{margin:0}
- .lngrid:not(.nosel){display:grid;grid-template-columns:35% minmax(0,1fr);grid-template-rows:calc(54vh - 40px) 36vh;grid-template-rows:calc(54dvh - 40px) 36dvh;gap:6px}
+ .lngrid:not(.nosel){display:grid;grid-template-columns:35% minmax(0,1fr);grid-template-rows:calc(62vh - 40px) 42vh;grid-template-rows:calc(62dvh - 40px) 42dvh;gap:6px}
  .lngrid:not(.nosel) .lnst{grid-column:1;grid-row:1;max-height:none;height:100%;overflow:auto}
- .lngrid:not(.nosel) .lnmaphost{grid-column:2;grid-row:1}.lngrid:not(.nosel) #smap.inln .mwrap{height:calc(54vh - 40px);height:calc(54dvh - 40px)}
+ .lngrid:not(.nosel) .lnmaphost{grid-column:2;grid-row:1}.lngrid:not(.nosel) #smap.inln .mwrap{height:calc(62vh - 40px);height:calc(62dvh - 40px)}
  .lngrid:not(.nosel) .lnlist{grid-column:1/3;grid-row:2;max-height:none;height:100%}
  .lngrid:not(.nosel) .vcols{flex-direction:column;gap:10px}.lngrid:not(.nosel) .vcol{width:auto;min-width:0}.lngrid:not(.nosel) .vn{max-width:none}
  .lngrid:not(.nosel) .vs{font-size:11px;gap:4px}.lngrid:not(.nosel) .vd{min-width:28px;font-size:9.5px}.lngrid:not(.nosel) .vline::before{left:23px}.lngrid:not(.nosel) .vline{padding-left:8px}
  .lngrid:not(.nosel) .ph .phw img{max-height:64px}.lngrid:not(.nosel) .phb{font-size:9px}.lngrid:not(.nosel) .vh{font-size:11px}
  .lnmaphost{order:0;position:static;width:100%}#smap.inln{width:100%}.lnst{order:1;position:static;max-height:24vh;overflow:auto}.lnlist{order:2;position:static;max-height:40vh;overflow:auto}
- #smap.inln .mwrap,#nsvg{height:48vh;height:48dvh}.lnlist{max-height:40vh;max-height:40dvh}#smap.inln .mbar{gap:4px;margin:0 0 4px}#smap.inln #mmode,#smap.inln #mpal,#smap.inln .mleg{display:none}
+ #smap.inln .mwrap,#nsvg{height:56vh;height:56dvh}.lnlist{max-height:46vh;max-height:46dvh}#smap.inln .mbar{gap:4px;margin:0 0 4px}#smap.inln #mmode,#smap.inln #mpal,#smap.inln .mleg{display:none}
  #smap.inln .mbar>span[style]{font-size:11px}#smap.inln .mzb button{min-width:30px;height:26px;font-size:11px}#netw p{display:none}
  .lnt{font-size:12.5px}.lnt td,.lnt th{padding:3px 3px}.lnt td.lnn{max-width:8.5em}.lnt .tbar{min-width:50px;font-size:9px}
  .vcols{gap:8px}.vcol{width:150px;min-width:150px}.vs{font-size:12px}
@@ -318,7 +331,7 @@ body.dcoff .dc{display:none}
 <div class="lf"><button type="button" id="lensStd">標準に戻す</button><button type="button" id="lensClose">閉じる</button></div>
 <div class="lnote">タイプは重みの組み合わせに付けた名前です。重みを動かすと、近いタイプのボタンにグレーがたまります。表の評価項目a〜iはどのレンズでも同じで、変わるのは総合点・Tier・順位だけです。各項目は1〜10点、重みは0〜5。f 安全・安心は準備中で、まだ計算に入りません。</div>
 </div></div></div>
-<div id="leadBox" hidden><p class="lead" style="font-size:11px;color:#888">版 v2.4</p><p class="lead" id="leadM">東京23区のマンション／<b>点数は暮らしの便利さで、価格ではありません</b>。評価項目a〜i（うち1つは準備中）を1〜10点で測り、重みを付けた平均でS〜Dの5段階（Tier）に分けています。標準は8項目を均等に平均し、🔍レンズで価値観に合わせて重みを変えられます。物件名を押すと内訳が出ます。☆を押すとお気に入りに入ります（このブラウザにだけ保存）。</p>
+<div id="leadBox" hidden><p class="lead" id="leadM">東京23区のマンション／<b>点数は暮らしの便利さで、価格ではありません</b>。評価項目a〜i（うち1つは準備中）を1〜10点で測り、重みを付けた平均でS〜Dの5段階（Tier）に分けています。標準は8項目を均等に平均し、🔍レンズで価値観に合わせて重みを変えられます。物件名を押すと内訳が出ます。☆を押すとお気に入りに入ります（このブラウザにだけ保存）。</p>
 <p class="lead" id="leadS" hidden>東京23区の駅の強さ／乗降客数・路線数・駅前の店舗数の3つを1〜10点で測って合計し、S〜Dの5段階（Tier）に分けています。駅名の違う乗換駅は別の駅として並べ、乗り換えで使える路線は「路線数」に含めています。駅名を押すと内訳が出ます。「区ごと」で区のランキング、「地図」で地図に切り替えられます。</p></div>
 </header>
 
@@ -404,7 +417,7 @@ body.dcoff .dc{display:none}
 <div class="mwrap"><svg id="msvg" role="img" aria-label="東京23区の駅スコアTierの地図"></svg></div>
 <p class="w">「総合Tier」では、大きな丸がその場所で一番強い駅のTier、横の小さな丸は乗換でつながる駅のTierです（例：浜松町の横に大門・モノレール浜松町）。地下でつながるだけの別の駅（東京と大手町など）は別の丸です。ドラッグで移動、ホイールかピンチで拡大。拡大すると駅名が増えます。丸を押すと駅の詳細が出ます。線は鉄道路線、細い線は区の境界です。「駅力」は丸の面積が乗降客数、「路線数」は丸の中の数字がその駅で使える路線の数（公式の乗換駅の路線を含む）、「利便性」は丸の色が周りの店の集まり具合の点数です。色は「ブルー／暖色」で切り替えられます（この地図だけ）。</p>
 </div>
-<details open style="margin:16px 0">
+<details open style="margin:16px 0" data-meth="s">
 <summary>駅の点数の測り方</summary>
 <ul>
 <li><b>駅スコアの考え方</b>：住む人から見た駅の便利さを測っています。「利用する人が多い（乗降客数）」「乗り換えが便利（路線数）」「降りたら日常の買い物や食事ができる（店舗数）」の3つです。実際にどれだけ使われているかを示す乗降客数を軸に（50%）、ほかの2つで補います（各25%）。オフィス・観光・ホテルなど、街としての集積は測っていません。Tierはマンションと同じく、8点以上がS、7点以上がA、6点以上がB、5点以上がC、5点未満がDです。</li>
@@ -419,9 +432,10 @@ body.dcoff .dc{display:none}
 </details>
 </main>
 </div>
+<div id="infoOv" class="ov" hidden><div class="card infoc" role="dialog" aria-modal="true" aria-label="このページについて"><div class="xrow"><button class="x" id="infoX" aria-label="閉じる">×</button></div><div id="infoBody"></div></div></div>
 <div id="ov" class="ov" hidden><div class="card" id="card" role="dialog" aria-modal="true"></div></div>
 
-<details>
+<details data-meth="m">
 <summary>点数の測り方</summary>
 <p class="w"><b>しくみは3段です。</b>①評価項目a〜i：データで決まる1〜10点。②重み：何を大事にするか（0〜5）。③総合点＝重みを付けた平均で、Tierは総合点で決まります（8点以上S、7点以上A、6点以上B、5点以上C、5点未満D。区切りは固定）。<b>タイプ（1〜6）は重みの組み合わせに付けた名前</b>です。表の項目a〜iはどのレンズでも同じで、レンズで変わるのは総合点・Tier・順位だけです。1点は「23区の中で最も低い評価」という意味で、「ない」という意味ではありません。</p>
 <p class="w"><b>標準の重み</b>は、データのそろったa〜e・g〜iの8項目を均等に（重み1ずつ）平均します。どれか1つが突出した物件より、全体にそろって良い物件が上に来ます。f 安全・安心が整えば9項目の平均になります。第2版の総合点（交通と店だけ）とは点数が変わります。</p>
@@ -446,7 +460,7 @@ body.dcoff .dc{display:none}
 <p class="w">徒歩の道のりは国土地理院の道路中心線と駅の出入口（© OpenStreetMap contributors）で計算しています。駅と路線はMini Tokyo 3D、乗降客数は国土数値情報（2023年度・推定）、物件は推しマップ。分譲マンションのほか、推しマップで賃貸として登録されたものや賃貸ブランド（パークアクシス、ラ・トゥール、プライムメゾンなど）の賃貸マンションも含み、表の上の「分譲」「賃貸」で切り替えられます（初めは分譲だけを表示）。同じ物件の複数棟は1件にまとめています。状態は竣工年月で判定しています。</p>
 </details>
 
-<script src="data.js?v=2.4"></script>
+<script src="data.js?v=2.5"></script>
 <script>
 // 表示名の上書き（物件ID: 表示名）。推しマップの名前はそのまま、ランキングの表示だけを変える
 const NAME_FIX = {};
@@ -643,13 +657,19 @@ setFL(1,60);
 let DCOFF; try{ DCOFF=localStorage.getItem('rank-dcoff'); }catch(e){} DCOFF=DCOFF==null?isMob():DCOFF==='1';
 function setDC(off){ DCOFF=off; document.body.classList.toggle('dcoff',off); $('#dct').textContent=off?'区・駅 ▸':'区・駅 ◂'; try{ localStorage.setItem('rank-dcoff',off?'1':'0'); }catch(e){} }
 $('#dct').onclick=e=>{ e.stopPropagation(); setDC(!DCOFF); fitNames(); }; setDC(DCOFF);
-$('#infoBtn').onclick=()=>{ const o=$('#leadBox').hidden; $('#leadBox').hidden=!o; $('#infoBtn').setAttribute('aria-expanded',o); };
+$('#infoBtn').onclick=()=>{ const S=!$('#secS').hidden; const lead=$(S?'#leadS':'#leadM'), d=document.querySelector(`details[data-meth="${S?'s':'m'}"]`);
+ $('#infoBody').innerHTML=`<p class="lead">${lead?lead.innerHTML:''}</p>`+(d?`<h3 style="font-size:15px;margin:12px 0 4px">${d.querySelector('summary').textContent}</h3>`+[...d.children].filter(x=>x.tagName!=='SUMMARY').map(x=>x.outerHTML).join(''):'');
+ $('#infoOv').hidden=false; };
+$('#infoX').onclick=()=>{ $('#infoOv').hidden=true; }; $('#infoOv').addEventListener('click',e=>{ if(e.target.id==='infoOv') $('#infoOv').hidden=true; });
 // スマホ：物件名が入りきらなければ文字を小さく（9pxまで）、それでも入らなければ省略
 let lastY=scrollY;
 addEventListener('scroll',()=>{ const y=scrollY, down=y>lastY+4; lastY=y; if(!down||document.body.classList.contains('setoff')) return;
  const th=document.querySelector('#secM:not([hidden]) thead')||document.querySelector('#secS:not([hidden]) thead'); if(!th) return;
  if(th.getBoundingClientRect().top<=2){ const tb=th.closest('table'), t0=tb.getBoundingClientRect().top; setOff(true); window.scrollBy(0,tb.getBoundingClientRect().top-t0); lastY=scrollY; } },{passive:true});
-function fitTW(){ const tw=document.querySelector('#secM .tw'); if(!tw) return; tw.classList.remove('fits'); if(tw.scrollWidth<=tw.clientWidth+1) tw.classList.add('fits'); }
+function stickH(){ const h=document.querySelector('header'); const hh=h?h.getBoundingClientRect().height:0; const sb=document.querySelector('#secS:not([hidden])>.sumbar'); const sbh=isMob()&&sb?sb.getBoundingClientRect().height:0; document.documentElement.style.setProperty('--hh',hh+'px'); document.documentElement.style.setProperty('--sth',(isMob()?hh+sbh:0)+'px'); }
+function fitBoxH(){ if(!isMob()) return; const hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||40; ['#stw','#ktw','#kmx'].forEach(id=>{ const t=document.querySelector(id); if(!t||!t.offsetParent) return; const below=document.documentElement.scrollHeight-(t.getBoundingClientRect().bottom+scrollY); t.style.maxHeight=Math.max(260,innerHeight-hh-Math.max(0,below)-2)+'px'; }); }
+addEventListener('resize',()=>{stickH();fitBoxH();}); setTimeout(()=>{stickH();fitBoxH();},60);
+function fitTW(){ stickH(); setTimeout(fitBoxH,0); const tw=document.querySelector('#secM .tw'); if(!tw) return; tw.classList.remove('fits'); if(tw.scrollWidth<=tw.clientWidth+1) tw.classList.add('fits'); }
 function fitNames(){ fitTW(); if(!isMob()) return; const tw=document.querySelector('#secM .tw'), tb=tw.querySelector('table');
  document.querySelectorAll('#tb .nmt').forEach(e=>e.style.fontSize='');
  const nm=document.querySelector('#tb td.nm'); if(!nm) return; document.documentElement.style.setProperty('--nmw','999px');
@@ -897,13 +917,17 @@ function drawNet(){ const g=$('#nsvg'), P=NET.p, G=NET.g; const xs=Object.values
   const C=[[o.x-w/2,o.y-o.rr-gp-hh],[o.x-w/2,o.y+o.rr+gp],[o.x+o.rr+gp,o.y-hh/2],[o.x-o.rr-gp-w,o.y-hh/2]];
   for(const [lx,ly] of C){ const q=[lx,ly,lx+w,ly+hh]; if(!box.some(z=>q[0]<z[2]&&q[2]>z[0]&&q[1]<z[3]&&q[3]>z[1])){ box.push(q); out.push(`<text x="${lx+w/2}" y="${ly+hh*0.82}" font-size="${fs}" text-anchor="middle" stroke="#fff" stroke-width="${2.5*u}" paint-order="stroke" fill="#1d1d1f" pointer-events="none">${esc(o.n)}</text>`); break; } } });
  g.setAttribute('viewBox',nvb.join(' ')); g.innerHTML=h+nodes+out.join(''); }
-{ const g=$('#nsvg'); let drag=null;
- const z=(f,cx,cy)=>{ const nw=nvb[2]*f, s2=nw/nvb[2]; nvb=[cx-(cx-nvb[0])*s2,cy-(cy-nvb[1])*s2,nw,nvb[3]*s2]; drawNet(); };
- const sp=e=>{ const b=g.getBoundingClientRect(), sc=Math.max(nvb[2]/b.width,nvb[3]/b.height); return [nvb[0]+(e.clientX-b.left)*sc,nvb[1]+(e.clientY-b.top)*sc,sc]; };
+{ const g=$('#nsvg'), PT=new Map(); let moved=0, pin=0;
+ const z=(f,cx,cy)=>{ const nw=Math.max(80,Math.min(9000,nvb[2]*f)), s2=nw/nvb[2]; nvb=[cx-(cx-nvb[0])*s2,cy-(cy-nvb[1])*s2,nw,nvb[3]*s2]; drawNet(); };
+ const sp=e=>{ const b=g.getBoundingClientRect(), sc=Math.max(nvb[2]/b.width,nvb[3]/b.height); const ox=nvb[0]+(nvb[2]-b.width*sc)/2, oy=nvb[1]+(nvb[3]-b.height*sc)/2; return [ox+(e.clientX-b.left)*sc,oy+(e.clientY-b.top)*sc,sc]; };
  g.addEventListener('wheel',e=>{ e.preventDefault(); const [x,y]=sp(e); z(e.deltaY>0?1.2:1/1.2,x,y); },{passive:false});
- g.addEventListener('pointerdown',e=>{ drag={x:e.clientX,y:e.clientY,m:0}; g.setPointerCapture(e.pointerId); });
- g.addEventListener('pointermove',e=>{ if(!drag) return; const [,,sc]=sp(e); const dx=e.clientX-drag.x, dy=e.clientY-drag.y; drag.m+=Math.abs(dx)+Math.abs(dy); nvb[0]-=dx*sc; nvb[1]-=dy*sc; drag.x=e.clientX; drag.y=e.clientY; g.setAttribute('viewBox',nvb.join(' ')); });
- g.addEventListener('pointerup',e=>{ const m=drag&&drag.m; drag=null; if(m<5){ const t=e.target.closest('.mk'); if(t) scard(t.dataset.sid); } });
+ g.addEventListener('pointerdown',e=>{ g.setPointerCapture(e.pointerId); PT.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=0; if(PT.size===2){ const [a,b]=[...PT.values()]; pin=Math.hypot(a.x-b.x,a.y-b.y); } });
+ g.addEventListener('pointermove',e=>{ if(!PT.has(e.pointerId)) return; const p=PT.get(e.pointerId), [,,sc]=sp(e);
+  if(PT.size===1){ const dx=e.clientX-p.x, dy=e.clientY-p.y; moved+=Math.abs(dx)+Math.abs(dy); nvb[0]-=dx*sc; nvb[1]-=dy*sc; g.setAttribute('viewBox',nvb.join(' ')); }
+  PT.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(PT.size===2){ const [a,b]=[...PT.values()], d=Math.hypot(a.x-b.x,a.y-b.y); if(pin){ const [x,y]=sp({clientX:(a.x+b.x)/2,clientY:(a.y+b.y)/2}); z(pin/d,x,y); } pin=d; moved=99; } });
+ const up=e=>{ const tap=PT.size===1&&moved<6; PT.delete(e.pointerId); if(PT.size<2) pin=0; if(!PT.size&&!tap) drawNet(); if(tap){ const t=document.elementFromPoint(e.clientX,e.clientY), m=t&&t.closest('.mk'); if(m) scard(m.dataset.sid); } };
+ g.addEventListener('pointerup',up); g.addEventListener('pointercancel',e=>{ PT.delete(e.pointerId); if(PT.size<2) pin=0; });
  g.addEventListener('mouseover',e=>{ const t=e.target.closest('.mk'); setHov(t?t.dataset.sid:null); });
  $('#nzin').onclick=()=>z(1/1.4,nvb[0]+nvb[2]/2,nvb[1]+nvb[3]/2); $('#nzout').onclick=()=>z(1.4,nvb[0]+nvb[2]/2,nvb[1]+nvb[3]/2); $('#nzr').onclick=()=>{ nvb=null; drawNet(); }; }
 $('#lnArea').onchange=()=>renderLn(); $('#lnZoom').onchange=()=>lnApplyMap(); $('#lnOff').onchange=()=>lnApplyMap();
@@ -913,7 +937,7 @@ let SMAP_HOME=null; if(isMob()){ const d=document.querySelector('.lnopt'); if(d)
 function lnMountMap(on){ const m=$('#smap'); if(!SMAP_HOME) SMAP_HOME=[m.parentNode,m.nextSibling];
  if(on){ $('#lnMapHost').appendChild(m); m.hidden=lnView==='net'; m.classList.add('inln'); if(!mapInit){ mapInit=true; vb=fitBox(); drawMap(); } else { drawMap(); } }
  else if(m.parentNode!==SMAP_HOME[0]){ SMAP_HOME[0].insertBefore(m,SMAP_HOME[1]); m.classList.remove('inln'); HL=null; if(mapInit) drawMap(); } }
-function renderS(){ const K=sview==='ku', M=sview==='map', LN=sview==='ln'; $('#lnw').hidden=!LN; document.body.classList.toggle('lnmode',LN); lnMountMap(LN); if(LN){ ['stw','ktw','kmx','sleg'].forEach(i=>$('#'+i).hidden=true); $('#kmode').hidden=true; $('#kval').hidden=true; $('#sq').parentNode.hidden=true; $('#sgrp').parentNode.hidden=true; $('#kallw').hidden=true; return renderLn(); } $('#stw').hidden=K||M; $('#ktw').hidden=!K; if(!K){ $('#kmx').hidden=true; $('#kmode').hidden=true; $('#kval').hidden=true; } $('#smap').hidden=!M; $('#sleg').hidden=K||M; $('#sq').parentNode.hidden=K||M; $('#sgrp').parentNode.hidden=M; $('#kallw').hidden=!K;
+function renderS(){ setTimeout(fitBoxH,30); const K=sview==='ku', M=sview==='map', LN=sview==='ln'; $('#lnw').hidden=!LN; document.body.classList.toggle('lnmode',LN); lnMountMap(LN); if(LN){ ['stw','ktw','kmx','sleg'].forEach(i=>$('#'+i).hidden=true); $('#kmode').hidden=true; $('#kval').hidden=true; $('#sq').parentNode.hidden=true; $('#sgrp').parentNode.hidden=true; $('#kallw').hidden=true; return renderLn(); } $('#stw').hidden=K||M; $('#ktw').hidden=!K; if(!K){ $('#kmx').hidden=true; $('#kmode').hidden=true; $('#kval').hidden=true; } $('#smap').hidden=!M; $('#sleg').hidden=K||M; $('#sq').parentNode.hidden=K||M; $('#sgrp').parentNode.hidden=M; $('#kallw').hidden=!K;
  if(M){ if(!mapInit){mapInit=true; vb=fitBox(); drawMap();} else drawMarks(); $('#scount').textContent=`${MP.m.length}地点`; sumS(`${MP.m.length}地点`); return; }
  $('#kmode').hidden=!K; if(!K){ $('#kmx').hidden=true; $('#kval').hidden=true; }
  if(K) return renderK();
@@ -987,14 +1011,18 @@ function scard(nm){ const r=SR.find(x=>x.nm===nm); if(!r) return; const t=stier(
  const fr=[...SR].sort((x,y)=>y.T-x.T).findIndex(x=>x.nm===nm)+1;
  const add=r.lines.filter(l=>!r.own.includes(l));
  const rels=Object.entries(RLAB).map(([k,lab])=>{const v=r.rel.filter(x=>x[1]===k).map(x=>x[0]); return v.length?`${lab}：${esc(v.join('・'))}`:'';}).filter(Boolean).join('<br>');
- $('#card').innerHTML=`<button class="x" id="x" aria-label="閉じる">×</button><div class="sch"><div class="schl"><h2>${esc(r.nm)}駅</h2><div class="lchips">${r.lines.map(l=>`<span class="lch"><i style="background:${LNC.get(l)||'#8a8f98'}"></i>${esc(l)}</span>`).join('')}</div></div><div class="ph sph" data-ph="st" data-q="${esc(r.nm)}"></div></div>${SUM.stations[r.nm]?`<div class="vsum">${esc(SUM.stations[r.nm])}<span class="ai">AIによる概要</span></div>`:''}
- <div class="meta">${r.ku}${r.alt.length?`・別表記：${esc(r.alt.join('・'))}`:''}${rels?`<br>${rels}`:''}${r.rel.some(x=>x[1]==='将来接続')?'<br><span class="plan2" style="margin:0">高輪ゲートウェイと泉岳寺は2031年度に直結予定</span>':''}</div>
- <div class="big"><span class="tier t${t}">${t}</span><b>${r.T.toFixed(1)}</b><span>駅Tier ${t}／${fr}位（${SR.length}駅中）</span></div>
- ${(()=>{ const cs=scmpSet(r,SCMP), cv=cs.length?[0,1,2].map(k=>cs.reduce((a,x)=>a+x.S[k],0)/cs.length):null;
-  return `<div class="cmpw">${maplink(r.la,r.lo)}<select id="scmpSel" aria-label="比較する">${['ku','ar','all','tr'].map(k=>`<option value="${k}" ${k===SCMP?'selected':''}>比較：${scmpLab(r,k)}（${scmpSet(r,k).length}駅）</option>`).join('')}</select></div>${sradar(r,cv)}<div class="rlg"><span><i></i>この駅</span><span><i class="d"></i>${esc(scmpLab(r,SCMP))}</span></div>
-  ${r.S.map((v,i)=>`<div class="row"><div class="h"><span>${SLAB[i]} <span class="w">重み ${SWT[i]}%</span></span><b>${v.toFixed(1)}${cv?`<small style="color:var(--sub);font-weight:400;margin-left:6px">比較 ${cv[i].toFixed(1)}</small>`:''}</b></div><div class="bar"><i style="width:${v*10}%"></i></div><div class="d">${[(r.rd>0?`1日 ${fmtRd(r.rd)}万人（乗車＋降車）`:'乗降客数のデータなし'),`${r.ln}路線：${esc(r.lines.join('・'))}${add.length?`（うち乗換駅で使える路線：${esc(add.join('・'))}）`:''}`,`この駅から徒歩10分（道のり約800m）以内の飲食店・小売店 約${r.sh.toLocaleString()}店${r.shf!=null?`（飲食 約${r.shf.toLocaleString()}・小売 約${r.shr.toLocaleString()}）`:''}`][i]}</div></div>`).join('')}`; })()}
- <div class="lnl"><b>この駅の路線</b>：${esc(r.own.join('・')||'—')}${add.length?`<br><b>乗換駅で使える路線</b>：${esc(add.join('・'))}`:''}</div>
- <div class="note">乗降客数は国土数値情報（2023年度・推定）。乗り換える人も含む数字です。駅と路線はMini Tokyo 3D。店舗数は経済センサス（令和3年）の町丁目別の店の数を、OpenStreetMapの店の位置（© OpenStreetMap contributors）に合わせて置き直して数えています。この駅1つを中心に、直線距離×1.3が800m以内の店を数えています（距離による割り引きはしていません）。町丁目の店の数を店の位置に分けて置くため推計値で、四捨五入しています。エリアは都心5区（千代田・中央・港・新宿・渋谷）、城南（品川・目黒・大田・世田谷）、城西（中野・杉並・練馬）、城北（文京・豊島・北・板橋）、城東（台東・墨田・江東・荒川・足立・葛飾・江戸川）で分けています。</div>`;
+ const cs=scmpSet(r,SCMP), cv=cs.length?[0,1,2].map(k=>cs.reduce((a,x)=>a+x.S[k],0)/cs.length):null;
+ $('#card').innerHTML=`<div class="xrow"><button class="x" id="x" aria-label="閉じる">×</button></div>
+ <div class="sch"><div class="schl"><div class="snm"><b>${esc(r.nm)}駅</b><small>（${r.ku}）</small></div>
+  <div class="sbig"><span class="tier t${t}">${t}</span><b>${r.T.toFixed(1)}</b><small>駅Tier ${t}／${fr}位（${SR.length}駅中）</small></div></div><div class="ph sph" data-ph="st" data-q="${esc(r.nm)}"></div></div>
+ ${SUM.stations[r.nm]?`<div class="stx">${esc(SUM.stations[r.nm])}<span class="ai">AIによる概要</span></div>`:''}
+ ${(r.alt.length||rels||r.rel.some(x=>x[1]==='将来接続'))?`<div class="stx">${r.alt.length?`別表記：${esc(r.alt.join('・'))}`:''}${rels?`${r.alt.length?'<br>':''}${rels}`:''}${r.rel.some(x=>x[1]==='将来接続')?'<br><span class="plan2" style="margin:0">高輪ゲートウェイと泉岳寺は2031年度に直結予定</span>':''}</div>`:''}
+ <div class="smap">${maplink(r.la,r.lo)}</div>
+ <div class="lchips">${r.lines.map(l=>`<span class="lch${r.own.includes(l)?'':' tr'}"><i style="background:${LNC.get(l)||'#8a8f98'}"></i>${esc(l)}</span>`).join('')}${add.length?'<span class="lch tr">（薄い字＝乗換駅で使える路線）</span>':''}</div>
+ <div class="cmph"><select id="scmpSel" aria-label="比較する">${['ku','ar','all','tr'].map(k=>`<option value="${k}" ${k===SCMP?'selected':''}>比較：${scmpLab(r,k)}（${scmpSet(r,k).length}駅）</option>`).join('')}</select><div class="rlg2"><span><i></i>この駅</span><span><i class="d"></i>${esc(scmpLab(r,SCMP))}</span></div></div>
+ ${sradar(r,cv)}
+ ${r.S.map((v,i)=>`<div class="row"><div class="h"><span>${SLAB[i]} <span class="w">重み ${SWT[i]}%</span></span><b>${v.toFixed(1)}${cv?`<small>比較 ${cv[i].toFixed(1)}</small>`:''}</b></div><div class="bar"><i style="width:${v*10}%"></i></div>${i===1?'':`<div class="d">${i===0?(r.rd>0?`1日 ${fmtRd(r.rd)}万人（乗車＋降車）`:'乗降客数のデータなし'):`この駅から徒歩10分（道のり約800m）以内の飲食店・小売店 約${r.sh.toLocaleString()}店${r.shf!=null?`（飲食 約${r.shf.toLocaleString()}・小売 約${r.shr.toLocaleString()}）`:''}`}</div>`}</div>`).join('')}
+ <div class="note sn">乗降客数は国土数値情報（2023年度・推定）。乗り換える人も含む数字です。駅と路線はMini Tokyo 3D。店舗数は経済センサス（令和3年）の町丁目別の店の数を、OpenStreetMapの店の位置（© OpenStreetMap contributors）に合わせて置き直して数えています。この駅1つを中心に、直線距離×1.3が800m以内の店を数えています（距離による割り引きはしていません）。町丁目の店の数を店の位置に分けて置くため推計値で、四捨五入しています。エリアは都心5区（千代田・中央・港・新宿・渋谷）、城南（品川・目黒・大田・世田谷）、城西（中野・杉並・練馬）、城北（文京・豊島・北・板橋）、城東（台東・墨田・江東・荒川・足立・葛飾・江戸川）で分けています。</div>`;
  $('#ov').hidden=false; $('#x').onclick=closeCard; $('#x').focus(); const ss=$('#scmpSel'); if(ss) ss.onchange=()=>{ SCMP=ss.value; scard(nm); }; document.querySelectorAll('#card [data-ph]').forEach(photo); }
 $('#stb').onclick=e=>{const hd=e.target.closest('[data-shide]'); if(hd){SHID.add(hd.dataset.shide); renderS(); return;}
  const g=e.target.closest('tr.grp'); if(g){const t=g.dataset.st2; scol.has(t)?scol.delete(t):scol.add(t); renderS(); return;}
