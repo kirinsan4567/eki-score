@@ -26,7 +26,7 @@ h1{font-size:22px;margin:0 0 4px}
 .ov{position:fixed;inset:0;background:rgba(20,20,30,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
 .ov[hidden]{display:none}
 .ov .card{width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto;position:relative;box-shadow:0 12px 40px rgba(0,0,0,.25)}
-.x{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:18px;background:#f0f0ee;font-size:18px;cursor:pointer}
+.x{position:absolute;z-index:20;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:18px;background:#f0f0ee;font-size:18px;cursor:pointer}
 .tier{display:inline-flex;align-items:center;justify-content:center;width:24px;height:19px;border-radius:5px;font-weight:700;font-size:13px}
 .tS{background:#1f4fa8;color:#fff}.tA{background:#4f7fd6;color:#fff}.tB{background:#a9c2ee;color:#13305f}.tC{background:#dde7f8;color:#13305f}.tD{background:#eef0f3;color:#555}
 tr.grp td{background:#f4f4f1;text-align:left;font-weight:700;padding:6px 8px;cursor:pointer;user-select:none}
@@ -152,12 +152,12 @@ table td.num,table th.num{text-align:right!important;font-variant-numeric:tabula
 #mtier label{display:inline-flex;align-items:center;gap:4px;margin-right:6px;cursor:pointer}
 .mzb{margin-left:auto;display:inline-flex;gap:4px}.mzb button{font:inherit;min-width:40px;height:34px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
 .mwrap{width:var(--vw,100vw);margin-left:calc(50% - var(--vw,100vw)/2);border-radius:0!important;border-left:0!important;border-right:0!important;position:relative;height:max(420px,calc(100dvh - 150px));background:#f3f5f8;border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
-#msvg{width:100%;height:100%;display:block;cursor:grab;user-select:none}
+#msvg{width:100%;height:100%;display:block;cursor:grab;user-select:none;touch-action:none;-webkit-user-select:none}
 #msvg .mk{cursor:pointer}
 #smap:fullscreen{background:#fff;padding:10px;overflow:auto}#smap:fullscreen .mwrap{height:calc(100dvh - 70px);width:100%;margin-left:0}#smap:fullscreen>p{display:none}
 .mleg[hidden]{display:none}.mbar .mzb{margin-left:auto}.mleg{font-size:12px;color:var(--sub);margin:0 0 6px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.mleg i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-2px;margin-right:4px;border:1px solid #fff;box-shadow:0 0 0 1px #ccd}
 .kt tr.ksub{display:none}
-@media(max-width:700px){.kt .stl{display:none}.kt tr.ksub{display:table-row}.kt tr.ksub td{white-space:normal;text-align:left;line-height:1.5;padding:0 8px 5px;max-width:0}}
+@media(max-width:700px){#ktw .kt{font-size:10.5px}#ktw .kt td,#ktw .kt th{padding:2px 3px;white-space:nowrap}.kt td.stl{min-width:240px;white-space:normal;font-size:10px}#ktw .tier{font-size:9px}}
 .hl{list-style:none;margin:8px 0 0;padding:0;max-height:55vh;overflow:auto}.hl li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.hl .hidn{min-height:32px}
 .tag.t-rv{background:#fff3e0;color:#a0560a;border:1px solid #f3c58a}
 .rvb{margin:12px 0 4px;font-size:13px}.rvb .w{font-size:11px;margin-left:4px}.rvb ul{list-style:none;padding:0;margin:6px 0 0}
@@ -213,6 +213,7 @@ td.hm,th.hc{width:44px;min-width:44px;max-width:44px}.v0{display:none}
 .rlg{font-size:11px;color:var(--sub);display:flex;gap:12px;justify-content:center;margin-top:-2px}.rlg i{display:inline-block;width:18px;border-top:2px solid #2f6fd6;vertical-align:3px;margin-right:4px}.rlg i.d{border-top:2px dashed #444}
 
 #sz .msp,#age .msp{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));min-width:300px}
+.ttl #pcvBtn{margin-left:auto;font:inherit;font-size:11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#555;padding:3px 8px;cursor:pointer}
 .ttl{display:flex;align-items:center;gap:8px}.ttl h1{margin:0}#infoBtn{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid #9aa0a8;background:#fff;color:#555;font:italic 700 13px Georgia,serif;cursor:pointer;line-height:1}#infoBtn[aria-expanded=true]{background:#555;color:#fff;border-color:#555}
 #leadBox{background:#f3f5f8;border-radius:10px;padding:8px 12px;margin:6px 0}
 .sumbar .tgl{background:#eceff4!important;border-color:#d5d9e0!important;color:#555!important}
@@ -242,7 +243,9 @@ td.hm,th.hc{width:44px;min-width:44px;max-width:44px}.v0{display:none}
 .vret{position:absolute;left:4px;top:12px;bottom:12px;width:14px;z-index:0;border:4px solid var(--lc);border-right:0;border-radius:10px 0 0 10px}
 .vline{padding-left:12px}.vline::before{left:27px}.vs{padding:3px 0}
 .vsum{font-size:11px;color:#444;line-height:1.5;margin:4px 0 6px}.ai{display:inline-block;margin-left:4px;font-size:9px;color:var(--sub);border:1px solid var(--line);border-radius:4px;padding:0 3px}
-.ph:empty{display:none}.phw{position:relative;margin:0 0 6px}.phw img{width:100%;max-height:120px;object-fit:cover;border-radius:8px;display:block}#card .phw img{max-height:150px}
+.sch{display:flex;gap:10px;align-items:flex-start;padding-right:40px;margin-bottom:4px}.schl{flex:1;min-width:0}.schl h2{margin:0 0 6px}.sph{flex:0 0 26%;max-width:160px}.sph:empty{display:none}
+.phw img{aspect-ratio:4/3;height:auto!important;max-height:none!important;object-fit:cover}.sph .phb{font-size:9px;padding:1px 4px;top:3px;right:3px}.sph .phc{font-size:8px}
+.ph:empty{display:none}.phw{position:relative;margin:0 0 6px}.phw img{width:100%;object-fit:cover;border-radius:8px;display:block}.lnst .ph{max-width:150px}
 .phb{position:absolute;right:4px;top:4px;font-size:10px;border:0;border-radius:6px;background:rgba(0,0,0,.55);color:#fff;padding:2px 6px;cursor:pointer}.phc{display:block;font-size:9px;color:var(--sub);margin-top:2px;line-height:1.3;word-break:break-all}
 .lchips{display:flex;flex-wrap:wrap;gap:2px 8px;margin:-4px 0 6px;max-height:3.2em;overflow:auto}.lch{font-size:10.5px;color:#444;white-space:nowrap}.lch i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;vertical-align:-1px}
 #netw{position:relative}#nsvg{width:100%;height:calc(100vh - 210px);background:#fff;border:1px solid var(--line);border-radius:12px;touch-action:none;cursor:grab}.nzb{position:absolute;right:8px;top:8px;z-index:2}#netw p{font-size:11px;color:var(--sub)}
@@ -257,8 +260,16 @@ td.hm,th.hc{width:44px;min-width:44px;max-width:44px}.v0{display:none}
  .vsum{font-size:10.5px;margin:2px 0 4px}.ph .phw img{max-height:80px}.lnopt>summary{display:inline-block;font-size:12px;color:var(--sub);cursor:pointer;padding:3px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
  .lnopt[open]{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.lnopt[open]>summary{flex-basis:auto}
  .lngrid,.lngrid.nosel{display:flex;flex-direction:column;gap:6px}
+ #smap.inln{position:relative}#smap.inln .mbar{position:absolute;right:6px;top:6px;z-index:5;margin:0}#smap.inln .mzb{margin:0}
+ .lngrid:not(.nosel){display:grid;grid-template-columns:35% minmax(0,1fr);grid-template-rows:calc(54vh - 40px) 36vh;grid-template-rows:calc(54dvh - 40px) 36dvh;gap:6px}
+ .lngrid:not(.nosel) .lnst{grid-column:1;grid-row:1;max-height:none;height:100%;overflow:auto}
+ .lngrid:not(.nosel) .lnmaphost{grid-column:2;grid-row:1}.lngrid:not(.nosel) #smap.inln .mwrap{height:calc(54vh - 40px);height:calc(54dvh - 40px)}
+ .lngrid:not(.nosel) .lnlist{grid-column:1/3;grid-row:2;max-height:none;height:100%}
+ .lngrid:not(.nosel) .vcols{flex-direction:column;gap:10px}.lngrid:not(.nosel) .vcol{width:auto;min-width:0}.lngrid:not(.nosel) .vn{max-width:none}
+ .lngrid:not(.nosel) .vs{font-size:11px;gap:4px}.lngrid:not(.nosel) .vd{min-width:28px;font-size:9.5px}.lngrid:not(.nosel) .vline::before{left:23px}.lngrid:not(.nosel) .vline{padding-left:8px}
+ .lngrid:not(.nosel) .ph .phw img{max-height:64px}.lngrid:not(.nosel) .phb{font-size:9px}.lngrid:not(.nosel) .vh{font-size:11px}
  .lnmaphost{order:0;position:static;width:100%}#smap.inln{width:100%}.lnst{order:1;position:static;max-height:24vh;overflow:auto}.lnlist{order:2;position:static;max-height:40vh;overflow:auto}
- #smap.inln .mwrap,#nsvg{height:42vh}#smap.inln .mbar{gap:4px;margin:0 0 4px}#smap.inln #mmode,#smap.inln #mpal,#smap.inln .mleg{display:none}
+ #smap.inln .mwrap,#nsvg{height:48vh;height:48dvh}.lnlist{max-height:40vh;max-height:40dvh}#smap.inln .mbar{gap:4px;margin:0 0 4px}#smap.inln #mmode,#smap.inln #mpal,#smap.inln .mleg{display:none}
  #smap.inln .mbar>span[style]{font-size:11px}#smap.inln .mzb button{min-width:30px;height:26px;font-size:11px}#netw p{display:none}
  .lnt{font-size:12.5px}.lnt td,.lnt th{padding:3px 3px}.lnt td.lnn{max-width:8.5em}.lnt .tbar{min-width:50px;font-size:9px}
  .vcols{gap:8px}.vcol{width:150px;min-width:150px}.vs{font-size:12px}
@@ -288,12 +299,13 @@ body.dcoff .dc{display:none}
 #secS table,#kmx,#smap{-webkit-user-select:none;user-select:none}
 .tabrow .tabs,#lensbox,#secM,body>details{display:none!important}
 </style>
-<script>(function(){const f=()=>document.documentElement.style.setProperty('--vw',document.documentElement.clientWidth+'px');f();addEventListener('resize',f);})();</script>
+<script>(function(){var mob=false;try{mob=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=820;}catch(e){} var pc=false;try{pc=localStorage.getItem('pcview')==='1';}catch(e){} window.MOBDEV=mob; window.PCVIEW=mob&&pc; if(mob&&pc){var m=document.querySelector('meta[name=viewport]'); if(m) m.setAttribute('content','width=1280');}})();
+(function(){const f=()=>document.documentElement.style.setProperty('--vw',document.documentElement.clientWidth+'px');f();addEventListener('resize',f);})();</script>
 </head>
 <body>
 <div id="boot" style="padding:24px;font:14px sans-serif;color:#555">読み込み中…</div>
 <header>
-<div class="ttl"><h1>🏙️ 東京23区マンション 立地スコアランキング</h1><button type="button" id="infoBtn" aria-label="このページについて" aria-expanded="false">i</button></div>
+<div class="ttl"><h1>🏙️ 東京23区マンション 立地スコアランキング</h1><button type="button" id="infoBtn" aria-label="このページについて" aria-expanded="false">i</button><button type="button" id="pcvBtn" hidden>PC表示</button></div>
 
 <div class="tabrow"><nav class="tabs"><button type="button" data-tab="m" class="on">マンション</button><button type="button" data-tab="s">駅</button></nav><div class="lensbox" id="lensbox"><button type="button" id="lensBtn">🔍 レンズ：標準 ▾</button>
 <div class="lensp" id="lensP" hidden>
@@ -306,7 +318,7 @@ body.dcoff .dc{display:none}
 <div class="lf"><button type="button" id="lensStd">標準に戻す</button><button type="button" id="lensClose">閉じる</button></div>
 <div class="lnote">タイプは重みの組み合わせに付けた名前です。重みを動かすと、近いタイプのボタンにグレーがたまります。表の評価項目a〜iはどのレンズでも同じで、変わるのは総合点・Tier・順位だけです。各項目は1〜10点、重みは0〜5。f 安全・安心は準備中で、まだ計算に入りません。</div>
 </div></div></div>
-<div id="leadBox" hidden><p class="lead" id="leadM">東京23区のマンション／<b>点数は暮らしの便利さで、価格ではありません</b>。評価項目a〜i（うち1つは準備中）を1〜10点で測り、重みを付けた平均でS〜Dの5段階（Tier）に分けています。標準は8項目を均等に平均し、🔍レンズで価値観に合わせて重みを変えられます。物件名を押すと内訳が出ます。☆を押すとお気に入りに入ります（このブラウザにだけ保存）。</p>
+<div id="leadBox" hidden><p class="lead" style="font-size:11px;color:#888">版 v2.4</p><p class="lead" id="leadM">東京23区のマンション／<b>点数は暮らしの便利さで、価格ではありません</b>。評価項目a〜i（うち1つは準備中）を1〜10点で測り、重みを付けた平均でS〜Dの5段階（Tier）に分けています。標準は8項目を均等に平均し、🔍レンズで価値観に合わせて重みを変えられます。物件名を押すと内訳が出ます。☆を押すとお気に入りに入ります（このブラウザにだけ保存）。</p>
 <p class="lead" id="leadS" hidden>東京23区の駅の強さ／乗降客数・路線数・駅前の店舗数の3つを1〜10点で測って合計し、S〜Dの5段階（Tier）に分けています。駅名の違う乗換駅は別の駅として並べ、乗り換えで使える路線は「路線数」に含めています。駅名を押すと内訳が出ます。「区ごと」で区のランキング、「地図」で地図に切り替えられます。</p></div>
 </header>
 
@@ -434,7 +446,7 @@ body.dcoff .dc{display:none}
 <p class="w">徒歩の道のりは国土地理院の道路中心線と駅の出入口（© OpenStreetMap contributors）で計算しています。駅と路線はMini Tokyo 3D、乗降客数は国土数値情報（2023年度・推定）、物件は推しマップ。分譲マンションのほか、推しマップで賃貸として登録されたものや賃貸ブランド（パークアクシス、ラ・トゥール、プライムメゾンなど）の賃貸マンションも含み、表の上の「分譲」「賃貸」で切り替えられます（初めは分譲だけを表示）。同じ物件の複数棟は1件にまとめています。状態は竣工年月で判定しています。</p>
 </details>
 
-<script src="data.js?v=2.2"></script>
+<script src="data.js?v=2.4"></script>
 <script>
 // 表示名の上書き（物件ID: 表示名）。推しマップの名前はそのまま、ランキングの表示だけを変える
 const NAME_FIX = {};
@@ -481,7 +493,7 @@ function makeMS(id,all,opts,presets,groups){ if(groups) presets=groups; const el
    g.forEach(k=>allOn?sel.delete(k):sel.add(k)); pn.querySelectorAll('input').forEach(i=>i.checked=sel.has(i.value)); lab(); hitPos=0; render(); });
  lab(); }
 document.addEventListener('click',()=>document.querySelectorAll('.msp').forEach(x=>x.hidden=true));
-function fitPop(pn){ if(!pn||pn.hidden||innerWidth<=700) return; const W=document.documentElement.clientWidth, P=pn.parentElement.getBoundingClientRect();
+function fitPop(pn){ if(!pn||pn.hidden||isMob()) return; const W=document.documentElement.clientWidth, P=pn.parentElement.getBoundingClientRect();
  pn.style.left=''; pn.style.right=''; pn.style.width=''; pn.style.maxWidth='';
  let r=pn.getBoundingClientRect(); const w=Math.min(r.width,W-16); pn.style.width=w+'px';
  if(r.left+w>W-8){ pn.style.left='auto'; pn.style.right='0'; r=pn.getBoundingClientRect(); }
@@ -510,6 +522,10 @@ function jump(ids,i,smooth=true){ document.querySelectorAll('tr.cur').forEach(t=
 function step(d){ const ids=[...document.querySelectorAll('tr.hit')].map(t=>t.dataset.id); if(!ids.length) return;
  hitPos=(hitPos+d+ids.length)%ids.length; jump(ids,hitPos); }
 let sortK='T',asc=false,limit=100,selId=D[0].id; const HID=new Set(), SHID=new Set();
+// スマホ端末：max-width:700px の見た目を常に使う（ページを縮小・文字を小さくしても崩れない）。PC表示を選んだときは使わない
+if(window.MOBDEV&&!window.PCVIEW){ document.documentElement.classList.add('mob'); for(const ss of document.styleSheets){ let R; try{ R=ss.cssRules; }catch(e){ continue; } for(const r of R){ if(!r.media) continue; const t=r.media.mediaText; if(/max-width:\s*700px/.test(t)) r.media.mediaText='all'; else if(/min-width:\s*701px/.test(t)) r.media.mediaText='not all'; } } }
+const isMob=()=>document.documentElement.classList.contains('mob')||innerWidth<=700;
+if(window.MOBDEV){ const b=document.getElementById('pcvBtn'); if(b){ b.hidden=false; b.textContent=window.PCVIEW?'スマホ表示に戻す':'PC表示'; b.onclick=()=>{ try{ localStorage.setItem('pcview',window.PCVIEW?'0':'1'); }catch(e){} location.reload(); }; } }
 const TH=[5,6,7,8];const r1=t=>+(+t).toFixed(1);const tierOf=t=>'DCBAS'[TH.filter(x=>r1(t)>=x).length];
 const TDESC={S:'8点以上',A:'7〜8点未満',B:'6〜7点未満',C:'5〜6点未満',D:'5点未満'};
 const HC=[[244,247,252],[31,79,168]];
@@ -624,7 +640,7 @@ $('#flBtn').onclick=()=>{ const o=$('#flP').hidden; document.querySelectorAll('.
 ['#flMin','#flMax'].forEach(id=>$(id).oninput=()=>{ setFL(+$('#flMin').value,+$('#flMax').value); hitPos=0; render(); });
 document.querySelectorAll('.flq button').forEach(b=>b.onclick=()=>{ const [a,c]=b.dataset.f.split('-').map(Number); setFL(a,c); hitPos=0; render(); });
 setFL(1,60);
-let DCOFF; try{ DCOFF=localStorage.getItem('rank-dcoff'); }catch(e){} DCOFF=DCOFF==null?innerWidth<=700:DCOFF==='1';
+let DCOFF; try{ DCOFF=localStorage.getItem('rank-dcoff'); }catch(e){} DCOFF=DCOFF==null?isMob():DCOFF==='1';
 function setDC(off){ DCOFF=off; document.body.classList.toggle('dcoff',off); $('#dct').textContent=off?'区・駅 ▸':'区・駅 ◂'; try{ localStorage.setItem('rank-dcoff',off?'1':'0'); }catch(e){} }
 $('#dct').onclick=e=>{ e.stopPropagation(); setDC(!DCOFF); fitNames(); }; setDC(DCOFF);
 $('#infoBtn').onclick=()=>{ const o=$('#leadBox').hidden; $('#leadBox').hidden=!o; $('#infoBtn').setAttribute('aria-expanded',o); };
@@ -634,7 +650,7 @@ addEventListener('scroll',()=>{ const y=scrollY, down=y>lastY+4; lastY=y; if(!do
  const th=document.querySelector('#secM:not([hidden]) thead')||document.querySelector('#secS:not([hidden]) thead'); if(!th) return;
  if(th.getBoundingClientRect().top<=2){ const tb=th.closest('table'), t0=tb.getBoundingClientRect().top; setOff(true); window.scrollBy(0,tb.getBoundingClientRect().top-t0); lastY=scrollY; } },{passive:true});
 function fitTW(){ const tw=document.querySelector('#secM .tw'); if(!tw) return; tw.classList.remove('fits'); if(tw.scrollWidth<=tw.clientWidth+1) tw.classList.add('fits'); }
-function fitNames(){ fitTW(); if(innerWidth>700) return; const tw=document.querySelector('#secM .tw'), tb=tw.querySelector('table');
+function fitNames(){ fitTW(); if(!isMob()) return; const tw=document.querySelector('#secM .tw'), tb=tw.querySelector('table');
  document.querySelectorAll('#tb .nmt').forEach(e=>e.style.fontSize='');
  const nm=document.querySelector('#tb td.nm'); if(!nm) return; document.documentElement.style.setProperty('--nmw','999px');
  const other=tb.getBoundingClientRect().width-nm.getBoundingClientRect().width; const w=Math.max(80,tw.clientWidth-other-2);
@@ -893,7 +909,7 @@ function drawNet(){ const g=$('#nsvg'), P=NET.p, G=NET.g; const xs=Object.values
 $('#lnArea').onchange=()=>renderLn(); $('#lnZoom').onchange=()=>lnApplyMap(); $('#lnOff').onchange=()=>lnApplyMap();
 document.querySelectorAll('#lnAm button').forEach(b=>b.onclick=()=>{ lnAm=b.dataset.v; document.querySelectorAll('#lnAm button').forEach(x=>x.classList.toggle('on',x===b)); renderLn(); });
 document.querySelectorAll('.lnt th[data-lk]').forEach(th=>th.onclick=()=>{ const k=th.dataset.lk; if(lnK===k) lnAsc=!lnAsc; else { lnK=k; lnAsc=k==='n'; } renderLn(); });
-let SMAP_HOME=null; if(innerWidth<=700){ const d=document.querySelector('.lnopt'); if(d) d.open=false; }
+let SMAP_HOME=null; if(isMob()){ const d=document.querySelector('.lnopt'); if(d) d.open=false; }
 function lnMountMap(on){ const m=$('#smap'); if(!SMAP_HOME) SMAP_HOME=[m.parentNode,m.nextSibling];
  if(on){ $('#lnMapHost').appendChild(m); m.hidden=lnView==='net'; m.classList.add('inln'); if(!mapInit){ mapInit=true; vb=fitBox(); drawMap(); } else { drawMap(); } }
  else if(m.parentNode!==SMAP_HOME[0]){ SMAP_HOME[0].insertBefore(m,SMAP_HOME[1]); m.classList.remove('inln'); HL=null; if(mapInit) drawMap(); } }
@@ -971,7 +987,7 @@ function scard(nm){ const r=SR.find(x=>x.nm===nm); if(!r) return; const t=stier(
  const fr=[...SR].sort((x,y)=>y.T-x.T).findIndex(x=>x.nm===nm)+1;
  const add=r.lines.filter(l=>!r.own.includes(l));
  const rels=Object.entries(RLAB).map(([k,lab])=>{const v=r.rel.filter(x=>x[1]===k).map(x=>x[0]); return v.length?`${lab}：${esc(v.join('・'))}`:'';}).filter(Boolean).join('<br>');
- $('#card').innerHTML=`<button class="x" id="x" aria-label="閉じる">×</button><div class="ph" data-ph="st" data-q="${esc(r.nm)}"></div><h2 style="padding-right:40px">${esc(r.nm)}駅</h2><div class="lchips">${r.lines.map(l=>`<span class="lch"><i style="background:${LNC.get(l)||'#8a8f98'}"></i>${esc(l)}</span>`).join('')}</div>${SUM.stations[r.nm]?`<div class="vsum">${esc(SUM.stations[r.nm])}<span class="ai">AIによる概要</span></div>`:''}
+ $('#card').innerHTML=`<button class="x" id="x" aria-label="閉じる">×</button><div class="sch"><div class="schl"><h2>${esc(r.nm)}駅</h2><div class="lchips">${r.lines.map(l=>`<span class="lch"><i style="background:${LNC.get(l)||'#8a8f98'}"></i>${esc(l)}</span>`).join('')}</div></div><div class="ph sph" data-ph="st" data-q="${esc(r.nm)}"></div></div>${SUM.stations[r.nm]?`<div class="vsum">${esc(SUM.stations[r.nm])}<span class="ai">AIによる概要</span></div>`:''}
  <div class="meta">${r.ku}${r.alt.length?`・別表記：${esc(r.alt.join('・'))}`:''}${rels?`<br>${rels}`:''}${r.rel.some(x=>x[1]==='将来接続')?'<br><span class="plan2" style="margin:0">高輪ゲートウェイと泉岳寺は2031年度に直結予定</span>':''}</div>
  <div class="big"><span class="tier t${t}">${t}</span><b>${r.T.toFixed(1)}</b><span>駅Tier ${t}／${fr}位（${SR.length}駅中）</span></div>
  ${(()=>{ const cs=scmpSet(r,SCMP), cv=cs.length?[0,1,2].map(k=>cs.reduce((a,x)=>a+x.S[k],0)/cs.length):null;
@@ -1080,7 +1096,7 @@ function svgPt(e){ const g=$('#msvg'), b=g.getBoundingClientRect(), sc=Math.max(
   if(P.size===2){ const [a,b]=[...P.values()], d=Math.hypot(a.x-b.x,a.y-b.y); if(pinch){ const [x,y]=svgPt({clientX:(a.x+b.x)/2,clientY:(a.y+b.y)/2}); zoomAt(pinch/d,x,y);} pinch=d; moved=99; } });
  const up=e=>{ const wasTap=P.size===1&&moved<6; P.delete(e.pointerId); if(P.size<2) pinch=0; if(!wasTap&&!P.size) drawMarks();
   if(wasTap){ const t=document.elementFromPoint(e.clientX,e.clientY), m=t&&t.closest('.mk'); if(m) scard(m.dataset.sid);} };
- g.addEventListener('pointerup',up); g.addEventListener('pointercancel',e=>{P.delete(e.pointerId);});
+ g.addEventListener('pointerup',up); g.addEventListener('pointercancel',e=>{P.delete(e.pointerId); if(P.size<2) pinch=0;});
  $('#mzin').onclick=()=>zoomAt(1/1.5,vb[0]+vb[2]/2,vb[1]+vb[3]/2); $('#mzout').onclick=()=>zoomAt(1.5,vb[0]+vb[2]/2,vb[1]+vb[3]/2);
  $('#mzr').onclick=()=>{vb=fitBox(); setVB(); drawMarks();};
  $('#mfs').onclick=()=>{ try{ if(document.fullscreenElement) document.exitFullscreen(); else { const p=$('#smap').requestFullscreen(); if(p&&p.catch) p.catch(()=>{$('#mfs').hidden=true;}); } }catch(e){ $('#mfs').hidden=true; } };
