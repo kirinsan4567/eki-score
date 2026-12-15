@@ -247,6 +247,22 @@ td.hm,th.hc{width:44px;min-width:44px;max-width:44px}.v0{display:none}
 .lchips{display:flex;flex-wrap:wrap;gap:2px 8px;margin:-4px 0 6px;max-height:3.2em;overflow:auto}.lch{font-size:10.5px;color:#444;white-space:nowrap}.lch i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;vertical-align:-1px}
 #netw{position:relative}#nsvg{width:100%;height:calc(100vh - 210px);background:#fff;border:1px solid var(--line);border-radius:12px;touch-action:none;cursor:grab}.nzb{position:absolute;right:8px;top:8px;z-index:2}#netw p{font-size:11px;color:var(--sub)}
 @media(max-width:700px){#nsvg{height:70vh}.vcol{width:140px;min-width:140px}}
+.lnopt{display:contents}.lnopt>summary{display:none}
+@media(max-width:700px){
+ body.lnmode header .lead,body.lnmode #ssum,body.lnmode #scount{display:none}
+ body.lnmode .sumbar{gap:4px;margin-bottom:4px}body.lnmode .sumbar .seg button{padding:4px 9px;font-size:12px}
+ .lnctl{gap:6px;margin:2px 0 4px;font-size:12px}.lnctl .seg button{padding:4px 8px;font-size:12px}
+ .lnopt{display:block;width:auto;border:0!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important}
+ #smap.inln .mbar>span[style]{display:none}#smap.inln .mbar{justify-content:flex-end;margin:0}#lnClr{padding:3px 8px;font-size:11px}
+ .vsum{font-size:10.5px;margin:2px 0 4px}.ph .phw img{max-height:80px}.lnopt>summary{display:inline-block;font-size:12px;color:var(--sub);cursor:pointer;padding:3px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+ .lnopt[open]{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.lnopt[open]>summary{flex-basis:auto}
+ .lngrid,.lngrid.nosel{display:flex;flex-direction:column;gap:6px}
+ .lnmaphost{order:0;position:static;width:100%}#smap.inln{width:100%}.lnst{order:1;position:static;max-height:24vh;overflow:auto}.lnlist{order:2;position:static;max-height:40vh;overflow:auto}
+ #smap.inln .mwrap,#nsvg{height:42vh}#smap.inln .mbar{gap:4px;margin:0 0 4px}#smap.inln #mmode,#smap.inln #mpal,#smap.inln .mleg{display:none}
+ #smap.inln .mbar>span[style]{font-size:11px}#smap.inln .mzb button{min-width:30px;height:26px;font-size:11px}#netw p{display:none}
+ .lnt{font-size:12.5px}.lnt td,.lnt th{padding:3px 3px}.lnt td.lnn{max-width:8.5em}.lnt .tbar{min-width:50px;font-size:9px}
+ .vcols{gap:8px}.vcol{width:150px;min-width:150px}.vs{font-size:12px}
+}
 .lnctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:4px 0 8px;font-size:13px}.lnctl select{font:inherit;height:30px;border:1px solid var(--line);border-radius:8px;background:#fff}.lnhint{color:var(--sub);font-size:12px}
 .lnt td.lnn{white-space:nowrap;max-width:9.5em;overflow:hidden;text-overflow:ellipsis}.lnt td.lnn small{font-size:9px}.lnt td.lnn i,.lnh i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}.lnt tr.sel td{background:#fff6d6}.lnt tr[data-ln]{cursor:pointer}
 .tbar{display:flex;height:16px;min-width:150px;border-radius:4px;overflow:hidden;font-size:10px}.tbar span{display:flex;align-items:center;justify-content:center;border-right:1px solid #fff}
@@ -359,9 +375,9 @@ body.dcoff .dc{display:none}
 </table></div>
 <div id="lnw" hidden>
 <div class="lnctl"><span class="seg" id="lnView"><button type="button" data-v="map" class="on">地図</button><button type="button" data-v="net">乗換ネットワーク図</button></span>
-<span class="abox"><label>エリア <select id="lnArea"><option value="">23区すべて</option><option>都心5区</option><option>城南</option><option>城西</option><option>城北</option><option>城東</option></select></label><span class="seg sm" id="lnAm"><button type="button" data-v="f" class="on">エリアで絞り込む</button><button type="button" data-v="h">エリアをハイライト</button></span></span>
+<details class="lnopt" open><summary>表示の設定</summary><span class="abox"><label>エリア <select id="lnArea"><option value="">23区すべて</option><option>都心5区</option><option>城南</option><option>城西</option><option>城北</option><option>城東</option></select></label><span class="seg sm" id="lnAm"><button type="button" data-v="f" class="on">エリアで絞り込む</button><button type="button" data-v="h">エリアをハイライト</button></span></span>
 <span class="seg sm" id="lnTx"><button type="button" data-v="s" class="on">丸にスコア</button><button type="button" data-v="t">丸にTier</button></span>
-<label><input type="checkbox" id="lnZoom"> 選んだ路線に自動でズーム</label><label><input type="checkbox" id="lnOff"> ほかの路線を消す</label><label><input type="checkbox" id="lnOth"> ほかの駅も表示（薄く）</label>
+<label><input type="checkbox" id="lnZoom"> 選んだ路線に自動でズーム</label><label><input type="checkbox" id="lnOff"> ほかの路線を消す</label><label><input type="checkbox" id="lnOth"> ほかの駅も表示（薄く）</label></details>
 <button type="button" id="lnClr" hidden>選択を外す ×</button></div>
 <div class="lngrid"><div class="lnlist"><table class="kt lnt"><thead><tr><th>順位</th><th data-lk="n">路線</th><th data-lk="avg" class="num">平均</th><th data-lk="sa" class="num">強い駅</th><th data-lk="cnt" class="num">駅数</th><th>Tierの内訳</th><th>比べる</th></tr></thead><tbody id="lntb"></tbody></table>
 <div class="legend">平均＝路線の駅（23区内）の駅スコアの平均。強い駅＝駅TierがSかAの駅。駅が3つ未満の路線は除いています。駅の並び順と路線の形は、駅の位置と地図の線から推定しています。</div></div>
@@ -418,7 +434,7 @@ body.dcoff .dc{display:none}
 <p class="w">徒歩の道のりは国土地理院の道路中心線と駅の出入口（© OpenStreetMap contributors）で計算しています。駅と路線はMini Tokyo 3D、乗降客数は国土数値情報（2023年度・推定）、物件は推しマップ。分譲マンションのほか、推しマップで賃貸として登録されたものや賃貸ブランド（パークアクシス、ラ・トゥール、プライムメゾンなど）の賃貸マンションも含み、表の上の「分譲」「賃貸」で切り替えられます（初めは分譲だけを表示）。同じ物件の複数棟は1件にまとめています。状態は竣工年月で判定しています。</p>
 </details>
 
-<script src="data.js?v=2.0"></script>
+<script src="data.js?v=2.2"></script>
 <script>
 // 表示名の上書き（物件ID: 表示名）。推しマップの名前はそのまま、ランキングの表示だけを変える
 const NAME_FIX = {};
@@ -877,11 +893,11 @@ function drawNet(){ const g=$('#nsvg'), P=NET.p, G=NET.g; const xs=Object.values
 $('#lnArea').onchange=()=>renderLn(); $('#lnZoom').onchange=()=>lnApplyMap(); $('#lnOff').onchange=()=>lnApplyMap();
 document.querySelectorAll('#lnAm button').forEach(b=>b.onclick=()=>{ lnAm=b.dataset.v; document.querySelectorAll('#lnAm button').forEach(x=>x.classList.toggle('on',x===b)); renderLn(); });
 document.querySelectorAll('.lnt th[data-lk]').forEach(th=>th.onclick=()=>{ const k=th.dataset.lk; if(lnK===k) lnAsc=!lnAsc; else { lnK=k; lnAsc=k==='n'; } renderLn(); });
-let SMAP_HOME=null;
+let SMAP_HOME=null; if(innerWidth<=700){ const d=document.querySelector('.lnopt'); if(d) d.open=false; }
 function lnMountMap(on){ const m=$('#smap'); if(!SMAP_HOME) SMAP_HOME=[m.parentNode,m.nextSibling];
  if(on){ $('#lnMapHost').appendChild(m); m.hidden=lnView==='net'; m.classList.add('inln'); if(!mapInit){ mapInit=true; vb=fitBox(); drawMap(); } else { drawMap(); } }
  else if(m.parentNode!==SMAP_HOME[0]){ SMAP_HOME[0].insertBefore(m,SMAP_HOME[1]); m.classList.remove('inln'); HL=null; if(mapInit) drawMap(); } }
-function renderS(){ const K=sview==='ku', M=sview==='map', LN=sview==='ln'; $('#lnw').hidden=!LN; lnMountMap(LN); if(LN){ ['stw','ktw','kmx','sleg'].forEach(i=>$('#'+i).hidden=true); $('#kmode').hidden=true; $('#kval').hidden=true; $('#sq').parentNode.hidden=true; $('#sgrp').parentNode.hidden=true; $('#kallw').hidden=true; return renderLn(); } $('#stw').hidden=K||M; $('#ktw').hidden=!K; if(!K){ $('#kmx').hidden=true; $('#kmode').hidden=true; $('#kval').hidden=true; } $('#smap').hidden=!M; $('#sleg').hidden=K||M; $('#sq').parentNode.hidden=K||M; $('#sgrp').parentNode.hidden=M; $('#kallw').hidden=!K;
+function renderS(){ const K=sview==='ku', M=sview==='map', LN=sview==='ln'; $('#lnw').hidden=!LN; document.body.classList.toggle('lnmode',LN); lnMountMap(LN); if(LN){ ['stw','ktw','kmx','sleg'].forEach(i=>$('#'+i).hidden=true); $('#kmode').hidden=true; $('#kval').hidden=true; $('#sq').parentNode.hidden=true; $('#sgrp').parentNode.hidden=true; $('#kallw').hidden=true; return renderLn(); } $('#stw').hidden=K||M; $('#ktw').hidden=!K; if(!K){ $('#kmx').hidden=true; $('#kmode').hidden=true; $('#kval').hidden=true; } $('#smap').hidden=!M; $('#sleg').hidden=K||M; $('#sq').parentNode.hidden=K||M; $('#sgrp').parentNode.hidden=M; $('#kallw').hidden=!K;
  if(M){ if(!mapInit){mapInit=true; vb=fitBox(); drawMap();} else drawMarks(); $('#scount').textContent=`${MP.m.length}地点`; sumS(`${MP.m.length}地点`); return; }
  $('#kmode').hidden=!K; if(!K){ $('#kmx').hidden=true; $('#kval').hidden=true; }
  if(K) return renderK();
